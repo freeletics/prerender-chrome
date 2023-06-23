@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 var prerender = require('./lib');
 
-const axios = require('axios');
+// const axios = require('axios');
 
-const { fork, spawn } = require('child_process');
-const options = {
-  slient:true,
-  detached:true,
-  stdio: 'ignore'
-};
+// const { fork, spawn } = require('child_process');
+// const options = {
+//   slient:true,
+//   detached:true,
+//   stdio: 'ignore'
+// };
 
 
-child = spawn('/usr/bin/chromium-browser', ['--disable-web-security', '--no-sandbox', '--headless', '--disable-gpu', '--remote-debugging-port=9222', '--hide-scrollbars', '--disable-dev-shm-usage'], options);
-child.unref();
+// child = spawn('/usr/bin/chromium-browser', ['--disable-web-security', '--no-sandbox', '--headless', '--disable-gpu', '--remote-debugging-port=9222', '--hide-scrollbars', '--disable-dev-shm-usage'], options);
+// child.unref();
 
 
 var server = prerender({
