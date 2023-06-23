@@ -1,20 +1,23 @@
-FROM node:latest
-LABEL maintainer="Freeletics GmbH <operations@freeletics.com>"
+FROM node:18-alpine
 
-RUN wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add - \
-  && sh -c 'echo "deb http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google.list' \
-  && apt-get update -y \
-  && apt-get install -y libdrm2 libgbm1 libu2f-udev \
-  && apt-get install google-chrome-stable -y \
-  && apt-get clean \
-  && rm -rf /tmp/* /var/lib/apt/lists/*
+RUN apk update
+RUN apk add --update-cache curl wget nano chromium
 
-WORKDIR /home/chrome
-COPY . /home/chrome
-RUN  npm install
-RUN npm install prerender-memory-cache --save
+ENV CACHE_MAXSIZE=1000
+ENV CACHE_TTL=6000
+
+ENV CHROME_BIN=/usr/bin/chromium-browser
+ENV CHROME_PATH=/usr/lib/chromium/
+
+
+USER node
+WORKDIR "/home/node"
+
+COPY ./package.json .
+COPY ./server.js .
+
+RUN npm install --no-package-lock
 
 EXPOSE 3000
 
-CMD [ "node", "server.js" ]
-
+CMD ["node", "server.js"]
