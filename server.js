@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 var prerender = require('./lib');
+
+const axios = require('axios');
+
 const { fork, spawn } = require('child_process');
 const options = {
   slient:true,

@@ -16,7 +16,7 @@
     "he": "~1.1.1",
     "valid-url": "~1.0.9",
     "prerender-memory-cache": "1.0.2",
-    "axio": "^1.4.0"
+    "axios": "^1.4.0"
   },
   "devDependencies": {
     "mocha": "^5.2.0",
