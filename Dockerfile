@@ -1,14 +1,8 @@
-FROM node:18-alpine
+FROM ubuntu:latest
 
-RUN apk update
-RUN apk add --update-cache curl wget nano chromium
-
-ENV CACHE_MAXSIZE=1000
-ENV CACHE_TTL=6000
-
-ENV CHROME_BIN=/usr/bin/chromium-browser
-ENV CHROME_PATH=/usr/lib/chromium/
-
+RUN apt update && apt install -y nano curl wget software-properties-common sudo nodejs npm
+RUN add-apt-repository ppa:savoury1/chromium
+RUN apt update && apt install -y chromium-browser
 
 USER root
 WORKDIR "/home/node"
