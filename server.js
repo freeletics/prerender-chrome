@@ -43,13 +43,15 @@ const makeRequest = async (language) => {
     });
 }
 
-setTimeout(async () => {
-  const requestPromises = languages.map((language) => makeRequest(language));
-  await Promise.all(requestPromises)
-    .then(() => {
-      console.log('All languages rendered.');
-    })
-    .catch((error) => {
-      console.error('Error executing requests:', error);
-    });
-}, 5000);
+// the code here makes the container raise an exception in the websockets of  Chrome
+
+// setTimeout(async () => {
+//   const requestPromises = languages.map((language) => makeRequest(language));
+//   await Promise.all(requestPromises)
+//     .then(() => {
+//       console.log('All languages rendered.');
+//     })
+//     .catch((error) => {
+//       console.error('Error executing requests:', error);
+//     });
+// }, 5000);
