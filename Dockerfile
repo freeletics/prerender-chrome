@@ -10,7 +10,7 @@ ENV CHROME_BIN=/usr/bin/chromium-browser
 ENV CHROME_PATH=/usr/lib/chromium/
 
 
-USER node
+USER root
 WORKDIR "/home/node"
 
 COPY . .
