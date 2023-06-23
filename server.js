@@ -10,7 +10,6 @@ const options = {
 
 child = spawn('/usr/bin/chromium-browser', ['--disable-web-security', '--no-sandbox', '--headless', '--disable-gpu', '--remote-debugging-port=9222', '--hide-scrollbars', '--disable-dev-shm-usage'], options);
 child.unref();
-child.disconnect();
 
 
 
