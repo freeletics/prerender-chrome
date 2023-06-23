@@ -13,8 +13,7 @@ ENV CHROME_PATH=/usr/lib/chromium/
 USER node
 WORKDIR "/home/node"
 
-COPY ./package.json .
-COPY ./server.js .
+COPY . .
 
 RUN npm install --no-package-lock
 
