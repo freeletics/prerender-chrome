@@ -13,4 +13,7 @@ RUN npm install --no-package-lock
 
 EXPOSE 3000
 
+ENV CACHE_MAXSIZE=1000
+ENV CACHE_TTL=86400
+
 CMD ["node", "server.js"]
