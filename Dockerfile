@@ -1,20 +1,19 @@
-FROM node:latest
-LABEL maintainer="Freeletics GmbH <operations@freeletics.com>"
+FROM ubuntu:latest
 
-RUN wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add - \
-  && sh -c 'echo "deb http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google.list' \
-  && apt-get update -y \
-  && apt-get install -y libdrm2 libgbm1 libu2f-udev \
-  && apt-get install google-chrome-stable -y \
-  && apt-get clean \
-  && rm -rf /tmp/* /var/lib/apt/lists/*
+RUN apt update && apt install -y nano curl wget software-properties-common sudo nodejs npm
+RUN add-apt-repository ppa:savoury1/chromium
+RUN apt update && apt install -y chromium-browser
 
-WORKDIR /home/chrome
-COPY . /home/chrome
-RUN  npm install
-RUN npm install prerender-memory-cache --save
+USER root
+WORKDIR "/home/node"
+
+COPY . .
+
+RUN npm install --no-package-lock
 
 EXPOSE 3000
 
-CMD [ "node", "server.js" ]
+ENV CACHE_MAXSIZE=1000
+ENV CACHE_TTL=86400
 
+CMD ["node", "server.js"]
